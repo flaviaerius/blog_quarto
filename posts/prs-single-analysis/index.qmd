@@ -7,7 +7,7 @@ engine: knitr
 
 # Introduction
 
-Polygenic Scores (PGS) are numeric values given by a sum of weights of genetic variants associated with a particular polygenic trait -- such as height, eye color, and chronotype -- or a complex and common disease -- such as diabetes, cardiovascular disease, and schizophrenia. PGS is the name given to any score, and we can call it Polygenic Risk Score (PRS) when it is associated to the risk of a disease. PGS/PRS can be either the numeric score or the file containing the set of variants and their weights to a particular trait or disease. I still have the intention of doing a specific post explaining better about Polygenic Scores, how they are developed, the challenges, and so on. For now, if you want to know more, you can take a look at the [NHGRI resource](https://www.genome.gov/Health/Genomics-and-Medicine/Polygenic-risk-scores) explaining it in a very didatic way.
+Polygenic Scores (PGS) are numeric values given by a sum of weights of genetic variants associated additively with a particular polygenic trait -- such as height, eye color, and chronotype -- or a complex or common disease -- such as diabetes, cardiovascular disease, and breast cancer. PGS is the name given to any score, and we can call it Polygenic Risk Score (PRS) when it is associated to the risk of a disease. PGS/PRS can be either the numeric score or the file containing the set of variants and their weights to a particular trait or disease. I still have the intention of doing a specific post explaining better about Polygenic Scores, how they are developed, the challenges, and so on. For now, if you want to know more, you can take a look at the [NHGRI resource](https://www.genome.gov/Health/Genomics-and-Medicine/Polygenic-risk-scores) explaining it in a very didatic way.
 
 In this post, PGS and PRS will be used when referring to the score, and PGS/PRS file when referring to the set of variants and weights.
 
@@ -39,7 +39,7 @@ tree $PRS_COMPUTATION
 
 ## PGS Catalog
 
-For this exercise, we'll work with a PRS set of variants and weights (we'll call it PRS file) for knee osteoarthtitis, a condition of severe pain in knee joints that occur with ageing and is caused by wear of the cartillage.
+For this exercise, we'll work with a PRS file for knee osteoarthtitis, a condition of severe pain in knee joints that occur with ageing and is caused by wear of the cartillage.
 
 The chosen PGS file is [PGS002729](https://www.pgscatalog.org/score/PGS002729/), from the paper of [Sedaghati-Khayat B et al., Arthritis Rheumatol (2022)](https://doi.org/10.1002/art.42246). The PGS has 24 variants and was validated in three different study popunations, all of European ancestry.
 
@@ -55,6 +55,7 @@ wget -P $PRS_COMPUTATION https://ftp.ebi.ac.uk/pub/databases/spot/pgs/scores/PGS
 To calculate this score, we'll need the genotyping file from an individual. 
 
 We'll use the Genome In a Bottle HG001 (NA12878) sample.
+The link is [here](https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/latest/GRCh38/), but it can be found in the initial webpage of the [GIAB Project](https://www.nist.gov/programs-projects/genome-bottle) too, under the "Benchmark (or "High-confidence") variant calls and regions" section.
 
 - download of latest version (v4.2.1)
 - GRCh38
@@ -73,7 +74,54 @@ wget -P $PRS_COMPUTATION https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/gia
 wget -P $PRS_COMPUTATION https://ftp-trace.ncbi.nlm.nih.gov/ReferenceSamples/giab/release/NA12878_HG001/latest/GRCh38/HG001_GRCh38_1_22_v4.2.1_benchmark.vcf.gz.tbi
 ```
 
-# Data check
+# Data exploration
+
+## PRS file
+
+First, let's take a look at the file.
+
+```{bash}
+gzcat $PRS_COMPUTATION/PGS002729_hmPOS_GRCh38.txt.gz | head -n 23
+```
+
+We can see there is a header with metadata, and that the main information is present in a tabular form: chromosome, position, effect allele, other allele, effect weight and allelefrequency effect (meaning AF for the effect allele).
+
+This version has the position shifted for the GRCh38 genome build version. Since there are only 24 SNPs, we can analyze if any of the rs ids have changed. 
+
+:::{.callout-note}
+# rsIDs and change with a new genome build
+rsIDs (Reference SNP IDs), or dbSNP ids (dbSNP being the database that stores them), are a unique identification for a genomic variant, that starts with rs. Like any database, some errors or inconsistencies across genome build versions might occur, therefore there might be changes in rsID number from one genome build to another, made effective both by the genome build differences and by the dbSNP version differences at the moment of annotation. In this particular case, in the moment of harmonization there might have been changes in rsIDs.
+:::
+
+```{r}
+library(dplyr)
+library(here)
+```
+
+```{r}
+path <- system('echo $PRS_COMPUTATION', intern = TRUE)
+prs <- read.delim(
+  here::here(path, 'PGS002729_hmPOS_GRCh38.txt.gz'),
+  comment.char = '#'
+)
+
+prs |>
+  mutate(is_same_rsid = if_else(rsID == hm_rsID, TRUE, FALSE)) |>
+  pull(is_same_rsid) |>
+  table()
+```
+
+All rsIDs are the same.
+
+Let's evaluate which chromosomes have variants for this trait:
+
+```{r}
+table(prs$hm_chr)
+```
+
+The chromosome with the biggest number of variants is chr12. And this helps us see that the chromosome
+
+## Individual VCF
 
 Some base operations I do in the data. For the VCF:
 
