@@ -26,12 +26,11 @@ I'm Flávia!
 I am a data scientist with a background on biomedical sciences. 
 I have switched from wet lab to dry lab during my PhD, in which I studied cancer epigenomics, using a lot of bioinformatics both in R and bash.
 
-Now I work as a data scientist in Mendelics, the biggest genomics laboratory of Latin America.
-Mostly I work with research and analysis of DNA sequencing data. 
+I have worked for almost 7 years as a data scientist in Mendelics, the biggest genomics laboratory of Latin America, mostly with analysis of Polygenic Risk Scores (PRS). 
 
 I also mentor people in R programming, statistics and bioinformatics. 
 
-I have 123 5-star reviews in [codementor](https://www.codementor.io/@flaviaerius). 
+I have 134 5-star reviews in [codementor](https://www.codementor.io/@flaviaerius). 
 I really love to have this contact with people all over the world, and help them with their struggle coding or understanding a concept, especially because I've been there before and I know how hard that is.
 
 I love learning new things! 
