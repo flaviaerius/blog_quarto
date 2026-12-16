@@ -180,5 +180,19 @@
     "title": "Flávia E. Rius",
     "section": "",
     "text": "How To Operate Large Files in Bioinformatics\n\n\n\nbioinformatics\n\ncloud computing\n\n\n\n\n\n\n\n\n\n\n\nMar 25, 2025\n\n\nFlávia E. Rius\n\n\n\n\n\n\n\n\n\n\n\n\nUnderstand Linear Regression Results in R\n\n\n\ndata science\n\nR\n\nstatistics\n\nmachine learning\n\nsupervised learning\n\nregression\n\n\n\n\n\n\n\n\n\n\n\nJul 20, 2023\n\n\nFlávia E. Rius\n\n\n\n\n\n\n\n\n\n\n\n\n7 tips for Academic Researchers on Their Way To Data Science\n\n\n\ndata science\n\nR\n\nPhD\n\nacademia\n\n\n\n\n\n\n\n\n\n\n\nAug 10, 2022\n\n\nFlávia E. Rius\n\n\n\n\n\n\n\n\n\n\n\n\nStuck in an Error Message? Let Me Help You Fix It!\n\n\n\ndata science\n\nR\n\nerror\n\n\n\n\n\n\n\n\n\n\n\nJun 14, 2022\n\n\nFlávia E. Rius\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "talks.html",
+    "href": "talks.html",
+    "title": "Talks",
+    "section": "",
+    "text": "posit::conf(2025) | Atlanta, USA\n\nMost polygenic risk scores (PRS) were developed in people of European ancestry, so we can’t assume they work for everyone. In this talk, I show how I used tidymodels to validate a breast cancer PRS in Brazilians, and what I learned along the way.\nRead the paper"
+  },
+  {
+    "objectID": "talks.html#precision-medicine-for-all-using-tidymodels-to-validate-prs-in-brazil",
+    "href": "talks.html#precision-medicine-for-all-using-tidymodels-to-validate-prs-in-brazil",
+    "title": "Talks",
+    "section": "",
+    "text": "posit::conf(2025) | Atlanta, USA\n\nMost polygenic risk scores (PRS) were developed in people of European ancestry, so we can’t assume they work for everyone. In this talk, I show how I used tidymodels to validate a breast cancer PRS in Brazilians, and what I learned along the way.\nRead the paper"
   }
 ]

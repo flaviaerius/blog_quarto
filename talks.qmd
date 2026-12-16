@@ -1,0 +1,16 @@
+---
+title: "Talks"
+---
+
+## Precision Medicine for All: Using Tidymodels to Validate PRS in Brazil
+
+**posit::conf(2025)** | Atlanta, USA
+
+{{< video https://www.youtube.com/embed/phh8p2ImBMQ >}}
+
+Most polygenic risk scores (PRS) were developed in people of European
+ancestry, so we can't assume they work for everyone. In this talk, I show
+how I used tidymodels to validate a breast cancer PRS in Brazilians, and
+what I learned along the way.
+
+[Read the paper](https://doi.org/10.3390/diagnostics15091098)

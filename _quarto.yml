@@ -24,6 +24,7 @@ website:
       - text: Home
         href: index.qmd
       - about.qmd
+      - talks.qmd
 format:
   html:
     smooth-scroll: true
